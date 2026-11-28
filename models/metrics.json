@@ -1,0 +1,901 @@
+{
+  "classes": [
+    "Barley",
+    "Bean",
+    "Dagussa",
+    "Fallow",
+    "Maize",
+    "Niger seed",
+    "Pea",
+    "Potato",
+    "Red Pepper",
+    "Sorghum",
+    "Teff",
+    "Wheat"
+  ],
+  "features": [
+    "Ph",
+    "K",
+    "P",
+    "N",
+    "Zn",
+    "S",
+    "QV2M-W",
+    "QV2M-Sp",
+    "QV2M-Su",
+    "QV2M-Au",
+    "T2M_MAX-W",
+    "T2M_MAX-Sp",
+    "T2M_MAX-Su",
+    "T2M_MAX-Au",
+    "T2M_MIN-W",
+    "T2M_MIN-Sp",
+    "T2M_MIN-Su",
+    "T2M_MIN-Au",
+    "PRECTOTCORR-W",
+    "PRECTOTCORR-Sp",
+    "PRECTOTCORR-Su",
+    "PRECTOTCORR-Au",
+    "WD10M",
+    "GWETTOP",
+    "CLOUD_AMT",
+    "WS2M_RANGE",
+    "PS",
+    "Soilcolor_black",
+    "Soilcolor_brown",
+    "Soilcolor_gray",
+    "Soilcolor_other",
+    "Soilcolor_red",
+    "Soilcolor_reddish brown"
+  ],
+  "numeric_features": [
+    "Ph",
+    "K",
+    "P",
+    "N",
+    "Zn",
+    "S",
+    "QV2M-W",
+    "QV2M-Sp",
+    "QV2M-Su",
+    "QV2M-Au",
+    "T2M_MAX-W",
+    "T2M_MAX-Sp",
+    "T2M_MAX-Su",
+    "T2M_MAX-Au",
+    "T2M_MIN-W",
+    "T2M_MIN-Sp",
+    "T2M_MIN-Su",
+    "T2M_MIN-Au",
+    "PRECTOTCORR-W",
+    "PRECTOTCORR-Sp",
+    "PRECTOTCORR-Su",
+    "PRECTOTCORR-Au",
+    "WD10M",
+    "GWETTOP",
+    "CLOUD_AMT",
+    "WS2M_RANGE",
+    "PS"
+  ],
+  "soil_categories": [
+    "black",
+    "brown",
+    "gray",
+    "other",
+    "red",
+    "reddish brown"
+  ],
+  "best_model": "XGBoost",
+  "rf_metrics": {
+    "name": "Random Forest Classifier",
+    "training_time_sec": 1.934,
+    "inference_latency_ms": 0.154,
+    "accuracy": 0.4251,
+    "balanced_accuracy": 0.3014,
+    "macro_precision": 0.262,
+    "macro_recall": 0.3014,
+    "macro_f1": 0.2704,
+    "weighted_f1": 0.4356,
+    "cv_accuracy_mean": 0.4189,
+    "cv_accuracy_std": 0.0184,
+    "cv_f1_mean": 0.2644,
+    "cv_f1_std": 0.0187,
+    "confusion_matrix": [
+      [
+        42,
+        14,
+        1,
+        0,
+        8,
+        1,
+        1,
+        6,
+        0,
+        0,
+        12,
+        16
+      ],
+      [
+        7,
+        8,
+        0,
+        0,
+        5,
+        0,
+        2,
+        0,
+        0,
+        0,
+        20,
+        9
+      ],
+      [
+        1,
+        0,
+        4,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1
+      ],
+      [
+        3,
+        4,
+        19,
+        1,
+        73,
+        6,
+        3,
+        0,
+        6,
+        1,
+        22,
+        8
+      ],
+      [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        1,
+        0,
+        0,
+        10,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        1,
+        4
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        5,
+        0,
+        1,
+        0,
+        0,
+        4,
+        3,
+        0
+      ],
+      [
+        11,
+        18,
+        6,
+        2,
+        31,
+        4,
+        20,
+        4,
+        2,
+        6,
+        132,
+        16
+      ],
+      [
+        29,
+        9,
+        0,
+        1,
+        10,
+        3,
+        0,
+        9,
+        1,
+        1,
+        27,
+        53
+      ]
+    ],
+    "classification_report": {
+      "Barley": {
+        "precision": 0.42857142857142855,
+        "recall": 0.4158415841584158,
+        "f1-score": 0.4221105527638191,
+        "support": 101.0
+      },
+      "Bean": {
+        "precision": 0.14285714285714285,
+        "recall": 0.1568627450980392,
+        "f1-score": 0.14953271028037382,
+        "support": 51.0
+      },
+      "Dagussa": {
+        "precision": 0.12903225806451613,
+        "recall": 0.2857142857142857,
+        "f1-score": 0.17777777777777778,
+        "support": 14.0
+      },
+      "Fallow": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 5.0
+      },
+      "Maize": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.5,
+        "support": 146.0
+      },
+      "Niger seed": {
+        "precision": 0.0625,
+        "recall": 0.07692307692307693,
+        "f1-score": 0.06896551724137931,
+        "support": 13.0
+      },
+      "Pea": {
+        "precision": 0.1891891891891892,
+        "recall": 0.3684210526315789,
+        "f1-score": 0.25,
+        "support": 19.0
+      },
+      "Potato": {
+        "precision": 0.125,
+        "recall": 0.3,
+        "f1-score": 0.17647058823529413,
+        "support": 10.0
+      },
+      "Red Pepper": {
+        "precision": 0.16666666666666666,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.2222222222222222,
+        "support": 6.0
+      },
+      "Sorghum": {
+        "precision": 0.3333333333333333,
+        "recall": 0.2857142857142857,
+        "f1-score": 0.3076923076923077,
+        "support": 14.0
+      },
+      "Teff": {
+        "precision": 0.5714285714285714,
+        "recall": 0.5238095238095238,
+        "f1-score": 0.546583850931677,
+        "support": 252.0
+      },
+      "Wheat": {
+        "precision": 0.4953271028037383,
+        "recall": 0.3706293706293706,
+        "f1-score": 0.424,
+        "support": 143.0
+      },
+      "accuracy": 0.42506459948320413,
+      "macro avg": {
+        "precision": 0.26199214107621555,
+        "recall": 0.30143743816765917,
+        "f1-score": 0.2704462939287376,
+        "support": 774.0
+      },
+      "weighted avg": {
+        "precision": 0.45417754153298145,
+        "recall": 0.42506459948320413,
+        "f1-score": 0.43562226954086936,
+        "support": 774.0
+      }
+    },
+    "feature_importance": [
+      {
+        "feature": "S",
+        "importance": 0.10892
+      },
+      {
+        "feature": "Ph",
+        "importance": 0.10331
+      },
+      {
+        "feature": "K",
+        "importance": 0.0984
+      },
+      {
+        "feature": "P",
+        "importance": 0.09731
+      },
+      {
+        "feature": "N",
+        "importance": 0.0939
+      },
+      {
+        "feature": "Zn",
+        "importance": 0.09216
+      },
+      {
+        "feature": "Soilcolor_black",
+        "importance": 0.04364
+      },
+      {
+        "feature": "Soilcolor_red",
+        "importance": 0.0341
+      },
+      {
+        "feature": "Soilcolor_brown",
+        "importance": 0.03392
+      },
+      {
+        "feature": "PRECTOTCORR-W",
+        "importance": 0.02144
+      },
+      {
+        "feature": "WD10M",
+        "importance": 0.0197
+      },
+      {
+        "feature": "QV2M-Sp",
+        "importance": 0.01865
+      },
+      {
+        "feature": "QV2M-Su",
+        "importance": 0.01766
+      },
+      {
+        "feature": "QV2M-Au",
+        "importance": 0.01653
+      },
+      {
+        "feature": "QV2M-W",
+        "importance": 0.01636
+      },
+      {
+        "feature": "PS",
+        "importance": 0.01425
+      },
+      {
+        "feature": "T2M_MIN-Au",
+        "importance": 0.01353
+      },
+      {
+        "feature": "T2M_MIN-Su",
+        "importance": 0.01312
+      },
+      {
+        "feature": "T2M_MIN-W",
+        "importance": 0.01278
+      },
+      {
+        "feature": "WS2M_RANGE",
+        "importance": 0.01198
+      },
+      {
+        "feature": "T2M_MAX-Sp",
+        "importance": 0.01168
+      },
+      {
+        "feature": "PRECTOTCORR-Su",
+        "importance": 0.01151
+      },
+      {
+        "feature": "PRECTOTCORR-Sp",
+        "importance": 0.01099
+      },
+      {
+        "feature": "PRECTOTCORR-Au",
+        "importance": 0.01049
+      },
+      {
+        "feature": "GWETTOP",
+        "importance": 0.00952
+      },
+      {
+        "feature": "T2M_MAX-Au",
+        "importance": 0.00951
+      },
+      {
+        "feature": "T2M_MAX-Su",
+        "importance": 0.0092
+      },
+      {
+        "feature": "T2M_MIN-Sp",
+        "importance": 0.00901
+      },
+      {
+        "feature": "T2M_MAX-W",
+        "importance": 0.00896
+      },
+      {
+        "feature": "Soilcolor_gray",
+        "importance": 0.00888
+      },
+      {
+        "feature": "Soilcolor_other",
+        "importance": 0.00745
+      },
+      {
+        "feature": "CLOUD_AMT",
+        "importance": 0.00574
+      },
+      {
+        "feature": "Soilcolor_reddish brown",
+        "importance": 0.0054
+      }
+    ]
+  },
+  "xgb_metrics": {
+    "name": "XGBoost Classifier",
+    "training_time_sec": 10.527,
+    "inference_latency_ms": 0.034,
+    "accuracy": 0.4548,
+    "balanced_accuracy": 0.2987,
+    "macro_precision": 0.2746,
+    "macro_recall": 0.2987,
+    "macro_f1": 0.2837,
+    "weighted_f1": 0.4527,
+    "cv_accuracy_mean": 0.5017,
+    "cv_accuracy_std": 0.0117,
+    "cv_f1_mean": 0.2364,
+    "cv_f1_std": 0.0206,
+    "confusion_matrix": [
+      [
+        36,
+        10,
+        1,
+        0,
+        6,
+        0,
+        1,
+        5,
+        0,
+        1,
+        17,
+        24
+      ],
+      [
+        12,
+        6,
+        0,
+        0,
+        8,
+        0,
+        1,
+        0,
+        0,
+        0,
+        17,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        11,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        5,
+        4,
+        11,
+        0,
+        82,
+        4,
+        2,
+        0,
+        4,
+        1,
+        23,
+        10
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        6,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        10,
+        2
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        4,
+        3,
+        2
+      ],
+      [
+        18,
+        10,
+        5,
+        0,
+        27,
+        3,
+        15,
+        0,
+        1,
+        7,
+        149,
+        17
+      ],
+      [
+        20,
+        9,
+        0,
+        2,
+        11,
+        4,
+        0,
+        4,
+        0,
+        1,
+        31,
+        61
+      ]
+    ],
+    "classification_report": {
+      "Barley": {
+        "precision": 0.375,
+        "recall": 0.3564356435643564,
+        "f1-score": 0.36548223350253806,
+        "support": 101.0
+      },
+      "Bean": {
+        "precision": 0.14634146341463414,
+        "recall": 0.11764705882352941,
+        "f1-score": 0.13043478260869565,
+        "support": 51.0
+      },
+      "Dagussa": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 14.0
+      },
+      "Fallow": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 5.0
+      },
+      "Maize": {
+        "precision": 0.5324675324675324,
+        "recall": 0.5616438356164384,
+        "f1-score": 0.5466666666666666,
+        "support": 146.0
+      },
+      "Niger seed": {
+        "precision": 0.07692307692307693,
+        "recall": 0.07692307692307693,
+        "f1-score": 0.07692307692307693,
+        "support": 13.0
+      },
+      "Pea": {
+        "precision": 0.25925925925925924,
+        "recall": 0.3684210526315789,
+        "f1-score": 0.30434782608695654,
+        "support": 19.0
+      },
+      "Potato": {
+        "precision": 0.23076923076923078,
+        "recall": 0.3,
+        "f1-score": 0.2608695652173913,
+        "support": 10.0
+      },
+      "Red Pepper": {
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1-score": 0.4,
+        "support": 6.0
+      },
+      "Sorghum": {
+        "precision": 0.2857142857142857,
+        "recall": 0.2857142857142857,
+        "f1-score": 0.2857142857142857,
+        "support": 14.0
+      },
+      "Teff": {
+        "precision": 0.5708812260536399,
+        "recall": 0.5912698412698413,
+        "f1-score": 0.580896686159844,
+        "support": 252.0
+      },
+      "Wheat": {
+        "precision": 0.48412698412698413,
+        "recall": 0.42657342657342656,
+        "f1-score": 0.45353159851301117,
+        "support": 143.0
+      },
+      "accuracy": 0.45478036175710596,
+      "macro avg": {
+        "precision": 0.2745680326718314,
+        "recall": 0.29871901842637777,
+        "f1-score": 0.28373889344937214,
+        "support": 774.0
+      },
+      "weighted avg": {
+        "precision": 0.45271901848023294,
+        "recall": 0.45478036175710596,
+        "f1-score": 0.4527280370511635,
+        "support": 774.0
+      }
+    },
+    "feature_importance": [
+      {
+        "feature": "WD10M",
+        "importance": 0.06981
+      },
+      {
+        "feature": "PRECTOTCORR-Su",
+        "importance": 0.06315
+      },
+      {
+        "feature": "QV2M-Au",
+        "importance": 0.06252
+      },
+      {
+        "feature": "QV2M-W",
+        "importance": 0.05214
+      },
+      {
+        "feature": "T2M_MIN-Su",
+        "importance": 0.04163
+      },
+      {
+        "feature": "PRECTOTCORR-W",
+        "importance": 0.04122
+      },
+      {
+        "feature": "T2M_MAX-Su",
+        "importance": 0.04119
+      },
+      {
+        "feature": "Soilcolor_black",
+        "importance": 0.03961
+      },
+      {
+        "feature": "T2M_MIN-Au",
+        "importance": 0.03678
+      },
+      {
+        "feature": "QV2M-Su",
+        "importance": 0.0362
+      },
+      {
+        "feature": "GWETTOP",
+        "importance": 0.03607
+      },
+      {
+        "feature": "PS",
+        "importance": 0.03529
+      },
+      {
+        "feature": "T2M_MAX-Au",
+        "importance": 0.03408
+      },
+      {
+        "feature": "CLOUD_AMT",
+        "importance": 0.03137
+      },
+      {
+        "feature": "QV2M-Sp",
+        "importance": 0.0298
+      },
+      {
+        "feature": "PRECTOTCORR-Au",
+        "importance": 0.02841
+      },
+      {
+        "feature": "Soilcolor_red",
+        "importance": 0.02734
+      },
+      {
+        "feature": "T2M_MAX-Sp",
+        "importance": 0.02697
+      },
+      {
+        "feature": "T2M_MIN-W",
+        "importance": 0.02477
+      },
+      {
+        "feature": "T2M_MAX-W",
+        "importance": 0.0228
+      },
+      {
+        "feature": "Soilcolor_brown",
+        "importance": 0.02025
+      },
+      {
+        "feature": "WS2M_RANGE",
+        "importance": 0.01988
+      },
+      {
+        "feature": "PRECTOTCORR-Sp",
+        "importance": 0.0193
+      },
+      {
+        "feature": "Soilcolor_gray",
+        "importance": 0.01906
+      },
+      {
+        "feature": "P",
+        "importance": 0.01815
+      },
+      {
+        "feature": "Ph",
+        "importance": 0.01706
+      },
+      {
+        "feature": "S",
+        "importance": 0.01691
+      },
+      {
+        "feature": "Soilcolor_reddish brown",
+        "importance": 0.01603
+      },
+      {
+        "feature": "T2M_MIN-Sp",
+        "importance": 0.01521
+      },
+      {
+        "feature": "K",
+        "importance": 0.01495
+      },
+      {
+        "feature": "N",
+        "importance": 0.01493
+      },
+      {
+        "feature": "Soilcolor_other",
+        "importance": 0.0139
+      },
+      {
+        "feature": "Zn",
+        "importance": 0.01322
+      }
+    ]
+  }
+}

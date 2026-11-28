@@ -1,0 +1,28 @@
+[theme]
+# Terang dan satu aksen hijau: dipakai membaca angka di lahan atau saat presentasi.
+base = "light"
+primaryColor = "#1f6b45"
+backgroundColor = "#f6f7f3"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#17231c"
+borderColor = "#d9ded4"
+showWidgetBorder = true
+yellowTextColor = "#6b4e00"
+baseRadius = "0.5rem"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+headingFontSizes = ["1.9rem", "1.5rem", "1.25rem", "1.1rem", "1rem", "0.9rem"]
+dataframeHeaderBackgroundColor = "#eef1ea"
+
+[theme.sidebar]
+backgroundColor = "#13291e"
+secondaryBackgroundColor = "#1d3a2b"
+textColor = "#eef3ee"
+borderColor = "#35523f"
+primaryColor = "#8fd0a6"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

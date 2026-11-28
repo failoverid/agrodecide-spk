@@ -1,0 +1,242 @@
+{
+  "Barley": {
+    "sample_count": 503,
+    "percentage": 13.01,
+    "common_soils": {
+      "brown": 250,
+      "red": 100,
+      "black": 78
+    },
+    "mean_ph": 5.8,
+    "min_ph": 4.7,
+    "max_ph": 8.5,
+    "mean_N": 0.2082,
+    "mean_P": 15.14,
+    "mean_K": 269.8,
+    "mean_Zn": 1.96,
+    "mean_S": 11.82,
+    "mean_rainfall_summer": 12.23,
+    "mean_temp_summer_max": 24.34,
+    "mean_elevation_ps": 76.7
+  },
+  "Bean": {
+    "sample_count": 253,
+    "percentage": 6.54,
+    "common_soils": {
+      "brown": 119,
+      "black": 61,
+      "red": 52
+    },
+    "mean_ph": 5.98,
+    "min_ph": 4.4,
+    "max_ph": 8.1,
+    "mean_N": 0.1961,
+    "mean_P": 19.81,
+    "mean_K": 362.19,
+    "mean_Zn": 1.93,
+    "mean_S": 11.79,
+    "mean_rainfall_summer": 12.09,
+    "mean_temp_summer_max": 24.85,
+    "mean_elevation_ps": 77.34
+  },
+  "Dagussa": {
+    "sample_count": 71,
+    "percentage": 1.84,
+    "common_soils": {
+      "red": 55,
+      "brown": 8,
+      "other": 7
+    },
+    "mean_ph": 5.24,
+    "min_ph": 4.7,
+    "max_ph": 6.3,
+    "mean_N": 0.1912,
+    "mean_P": 2.84,
+    "mean_K": 250.7,
+    "mean_Zn": 1.4,
+    "mean_S": 14.66,
+    "mean_rainfall_summer": 16.98,
+    "mean_temp_summer_max": 25.42,
+    "mean_elevation_ps": 80.24
+  },
+  "Fallow": {
+    "sample_count": 26,
+    "percentage": 0.67,
+    "common_soils": {
+      "brown": 14,
+      "black": 6,
+      "red": 4
+    },
+    "mean_ph": 5.93,
+    "min_ph": 5.0,
+    "max_ph": 7.3,
+    "mean_N": 0.2066,
+    "mean_P": 10.32,
+    "mean_K": 245.93,
+    "mean_Zn": 1.46,
+    "mean_S": 8.91,
+    "mean_rainfall_summer": 15.71,
+    "mean_temp_summer_max": 23.97,
+    "mean_elevation_ps": 77.94
+  },
+  "Maize": {
+    "sample_count": 732,
+    "percentage": 18.93,
+    "common_soils": {
+      "red": 425,
+      "brown": 172,
+      "black": 76
+    },
+    "mean_ph": 5.64,
+    "min_ph": 4.5,
+    "max_ph": 8.14,
+    "mean_N": 0.1897,
+    "mean_P": 9.03,
+    "mean_K": 387.81,
+    "mean_Zn": 1.97,
+    "mean_S": 11.96,
+    "mean_rainfall_summer": 16.85,
+    "mean_temp_summer_max": 25.09,
+    "mean_elevation_ps": 79.98
+  },
+  "Niger seed": {
+    "sample_count": 64,
+    "percentage": 1.66,
+    "common_soils": {
+      "red": 30,
+      "brown": 15,
+      "black": 15
+    },
+    "mean_ph": 5.69,
+    "min_ph": 4.6,
+    "max_ph": 7.42,
+    "mean_N": 0.1732,
+    "mean_P": 3.55,
+    "mean_K": 279.02,
+    "mean_Zn": 1.51,
+    "mean_S": 11.78,
+    "mean_rainfall_summer": 16.32,
+    "mean_temp_summer_max": 24.55,
+    "mean_elevation_ps": 78.96
+  },
+  "Pea": {
+    "sample_count": 94,
+    "percentage": 2.43,
+    "common_soils": {
+      "black": 63,
+      "brown": 17,
+      "red": 9
+    },
+    "mean_ph": 6.38,
+    "min_ph": 5.0,
+    "max_ph": 8.3,
+    "mean_N": 0.1285,
+    "mean_P": 6.23,
+    "mean_K": 322.92,
+    "mean_Zn": 1.49,
+    "mean_S": 7.44,
+    "mean_rainfall_summer": 15.57,
+    "mean_temp_summer_max": 24.67,
+    "mean_elevation_ps": 78.96
+  },
+  "Potato": {
+    "sample_count": 48,
+    "percentage": 1.24,
+    "common_soils": {
+      "brown": 31,
+      "red": 8,
+      "black": 7
+    },
+    "mean_ph": 5.62,
+    "min_ph": 4.5,
+    "max_ph": 7.02,
+    "mean_N": 0.2361,
+    "mean_P": 17.6,
+    "mean_K": 405.76,
+    "mean_Zn": 2.11,
+    "mean_S": 12.27,
+    "mean_rainfall_summer": 17.37,
+    "mean_temp_summer_max": 23.57,
+    "mean_elevation_ps": 77.78
+  },
+  "Red Pepper": {
+    "sample_count": 29,
+    "percentage": 0.75,
+    "common_soils": {
+      "red": 15,
+      "black": 9,
+      "brown": 3
+    },
+    "mean_ph": 5.91,
+    "min_ph": 5.05,
+    "max_ph": 7.55,
+    "mean_N": 0.186,
+    "mean_P": 5.54,
+    "mean_K": 324.98,
+    "mean_Zn": 1.73,
+    "mean_S": 10.59,
+    "mean_rainfall_summer": 18.43,
+    "mean_temp_summer_max": 25.05,
+    "mean_elevation_ps": 81.06
+  },
+  "Sorghum": {
+    "sample_count": 72,
+    "percentage": 1.86,
+    "common_soils": {
+      "brown": 30,
+      "black": 15,
+      "red": 15
+    },
+    "mean_ph": 6.6,
+    "min_ph": 5.04,
+    "max_ph": 8.3,
+    "mean_N": 0.1405,
+    "mean_P": 16.75,
+    "mean_K": 418.4,
+    "mean_Zn": 2.15,
+    "mean_S": 11.08,
+    "mean_rainfall_summer": 14.73,
+    "mean_temp_summer_max": 24.6,
+    "mean_elevation_ps": 78.67
+  },
+  "Teff": {
+    "sample_count": 1260,
+    "percentage": 32.58,
+    "common_soils": {
+      "brown": 426,
+      "black": 394,
+      "red": 320
+    },
+    "mean_ph": 5.98,
+    "min_ph": 4.3,
+    "max_ph": 8.46,
+    "mean_N": 0.1504,
+    "mean_P": 8.53,
+    "mean_K": 315.95,
+    "mean_Zn": 1.55,
+    "mean_S": 10.09,
+    "mean_rainfall_summer": 14.67,
+    "mean_temp_summer_max": 24.67,
+    "mean_elevation_ps": 78.72
+  },
+  "Wheat": {
+    "sample_count": 715,
+    "percentage": 18.49,
+    "common_soils": {
+      "brown": 307,
+      "red": 179,
+      "black": 143
+    },
+    "mean_ph": 5.79,
+    "min_ph": 4.6,
+    "max_ph": 8.1,
+    "mean_N": 0.1973,
+    "mean_P": 14.55,
+    "mean_K": 298.27,
+    "mean_Zn": 1.83,
+    "mean_S": 12.47,
+    "mean_rainfall_summer": 13.36,
+    "mean_temp_summer_max": 24.52,
+    "mean_elevation_ps": 77.55
+  }
+}
