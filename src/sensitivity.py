@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from predictor import get_predictor
 
-def run_sensitivity_sweep(base_input: dict, target_param: str, min_val: float, max_val: float, steps: int = 15, model_name: str = 'XGBoost'):
+def run_sensitivity_sweep(base_input: dict, target_param: str, min_val: float, max_val: float, steps: int = 15, model_name: str = 'Ensemble'):
     """
     Melakukan parameter sweep untuk menguji sensitivitas model terhadap perubahan 1 parameter.
     Mengembalikan data kurva probabilitas komoditas serta titik pergantian peringkat 1 (switching points).

@@ -69,6 +69,17 @@ def clean_soilcolor(val: str) -> str:
         return 'brown'
     return 'other'
 
+def ensemble_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Fitur model ensemble (notebook crop_recs_opsi_b): 27 numerik + 7 turunan. Soilcolor di-encode terpisah."""
+    d = df.copy()
+    d['NPK_Total'] = d['N'] + d['P'] + d['K']
+    d['K_to_P_Ratio'] = d['K'] / (d['P'] + 1e-5)
+    d['N_to_S_Ratio'] = d['N'] / (d['S'] + 1e-5)
+    for name, prefix in [('Annual_Precip_Mean', 'PRECTOTCORR'), ('Annual_MaxTemp_Mean', 'T2M_MAX'), ('Annual_MinTemp_Mean', 'T2M_MIN')]:
+        d[name] = d[[f'{prefix}-{s}' for s in ('W', 'Sp', 'Su', 'Au')]].mean(axis=1)
+    d['Temp_Diff_Summer_Winter'] = d['T2M_MAX-Su'] - d['T2M_MIN-W']
+    return d
+
 def get_feature_names(ohe: OneHotEncoder) -> list:
     """Mengembalikan daftar lengkap nama fitur setelah One-Hot Encoding."""
     soil_cols = [f"Soilcolor_{cat}" for cat in ohe.categories_[0]]

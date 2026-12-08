@@ -75,10 +75,11 @@ with st.sidebar:
     st.divider()
     selected_model = st.selectbox(
         "Model yang dipakai",
-        ["XGBoost (Rekomendasi)", "Random Forest"],
+        ["Ensemble (Rekomendasi)", "XGBoost", "Random Forest"],
         index=0
     )
-    model_key = "XGBoost" if "XGBoost" in selected_model else "Random Forest"
+    model_key = selected_model.replace(" (Rekomendasi)", "")
+    metric_key = {"Ensemble": "ensemble_metrics", "XGBoost": "xgb_metrics", "Random Forest": "rf_metrics"}[model_key]
 
     st.divider()
     st.markdown(
@@ -273,7 +274,7 @@ if menu == "Rekomendasi Keputusan (DGMS)":
         )
 
     st.markdown("##### Pertimbangan Sebelum Memutuskan (Top 3)")
-    report = predictor.metrics["xgb_metrics" if model_key == "XGBoost" else "rf_metrics"]["classification_report"]
+    report = predictor.metrics[metric_key]["classification_report"]
     for col, item in zip(st.columns(3), ranked_results[:3]):
         info = CROP_DETAILS.get(item["crop"], {})
         profile = predictor.crop_profiles[item["crop"]]
@@ -536,11 +537,15 @@ elif menu == "Analisis Sensitivitas":
 # EVALUASI MODEL (MBMS)
 # =============================================================================
 elif menu == "Evaluasi Model (MBMS)":
-    st.title("Evaluasi Model: Random Forest dan XGBoost")
+    st.title("Evaluasi Model")
     st.markdown("Hasil pengujian pada 20% data yang tidak dipakai saat pelatihan, ditambah 5-fold cross-validation.")
     st.divider()
 
-    models = {"Random Forest": predictor.metrics["rf_metrics"], "XGBoost": predictor.metrics["xgb_metrics"]}
+    models = {
+        "Ensemble": predictor.metrics["ensemble_metrics"],
+        "XGBoost": predictor.metrics["xgb_metrics"],
+        "Random Forest": predictor.metrics["rf_metrics"]
+    }
     metric_rows = {
         "Accuracy": "accuracy", "Balanced Accuracy": "balanced_accuracy",
         "Macro Precision": "macro_precision", "Macro Recall": "macro_recall",
@@ -555,18 +560,17 @@ elif menu == "Evaluasi Model (MBMS)":
     )
     st.dataframe(df_metrics.style.format("{:.1f}%"), use_container_width=True)
 
-    rf_m, xgb_m = models["Random Forest"], models["XGBoost"]
-    test_best = max(models, key=lambda n: models[n]["macro_f1"])
-    cv_best = max(models, key=lambda n: models[n]["cv_f1_mean"])
+    ens_m, rf_m, xgb_m = models["Ensemble"], models["Random Forest"], models["XGBoost"]
+    macro_best = max(models, key=lambda n: models[n]["macro_f1"])
     st.markdown(
-        f"Pada data uji, Macro F1 tertinggi diraih **{test_best}** "
-        f"(XGBoost {xgb_m['macro_f1']:.3f}, Random Forest {rf_m['macro_f1']:.3f}). "
-        f"Pada cross-validation, yang tertinggi **{cv_best}** "
-        f"(XGBoost {xgb_m['cv_f1_mean']:.3f}, Random Forest {rf_m['cv_f1_mean']:.3f})."
+        f"Ensemble (Random Forest, ExtraTrees, XGBoost) dipakai sebagai model utama karena Accuracy "
+        f"({ens_m['accuracy']:.1%}) dan Weighted F1 ({ens_m['weighted_f1']:.3f}) tertinggi. "
+        f"Untuk Macro F1, yang tertinggi **{macro_best}** ({models[macro_best]['macro_f1']:.3f}), "
+        f"sedangkan Ensemble {ens_m['macro_f1']:.3f}: komoditas dengan data sedikit lebih sering terlewat."
     )
-    st.caption("Cross-validation dijalankan tanpa SMOTE, sehingga angkanya tidak setara langsung dengan hasil data uji.")
+    st.caption("XGBoost dan Random Forest dilatih dengan SMOTE. Ensemble dilatih tanpa SMOTE dengan 7 fitur turunan. Cross-validation semuanya tanpa SMOTE.")
     st.warning(
-        "Akurasi kedua model masih di bawah 50% pada data uji. Gunakan hasil rekomendasi sebagai "
+        "Akurasi model masih sekitar 50% pada data uji. Gunakan hasil rekomendasi sebagai "
         "bahan pertimbangan awal, lalu periksa kondisi lahan sebelum memutuskan."
     )
 

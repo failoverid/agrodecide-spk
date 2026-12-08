@@ -9,6 +9,7 @@ Sesuai Proposal & Silabus Tugas Besar:
 6. Pelatihan & Optimasi:
    - Random Forest Classifier (GridSearchCV / tuned hyperparams + class_weight)
    - XGBoost Classifier (Tuned multi:softprob)
+   - Ensemble Soft Voting (RF + ExtraTrees + XGBoost), model utama aplikasi
 7. Evaluasi Komprehensif:
    - Macro F1-score, Weighted F1-score, Accuracy, Macro Precision, Macro Recall
    - Stratified 5-Fold Cross Validation
@@ -25,7 +26,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split, StratifiedKFold, cross_validate
 from sklearn.preprocessing import StandardScaler, LabelEncoder, OneHotEncoder
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier, VotingClassifier
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
     balanced_accuracy_score, classification_report, confusion_matrix
@@ -34,7 +35,7 @@ from xgboost import XGBClassifier
 from imblearn.over_sampling import SMOTE
 
 from preprocessing import (
-    clean_soilcolor, NUMERIC_FEATURES, SOIL_COLOR_CATEGORIES, get_feature_names
+    clean_soilcolor, ensemble_features, NUMERIC_FEATURES, SOIL_COLOR_CATEGORIES, get_feature_names
 )
 
 DATA_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'dataset.csv')
@@ -142,7 +143,7 @@ def train_and_evaluate():
     # 6. Evaluasi Data Uji
     print("\n[6/7] Menghitung Metrik Evaluasi pada Data Uji Independen...")
 
-    def evaluate_model(model, X_val, y_val, model_name, train_time):
+    def evaluate_model(model, X_val, y_val, model_name, train_time, X_all):
         t_infer = time.time()
         y_pred = model.predict(X_val)
         infer_latency = round((time.time() - t_infer) / len(y_val) * 1000, 3) # ms per sample
@@ -157,8 +158,7 @@ def train_and_evaluate():
 
         # Stratified 5-Fold Cross Validation pada full dataset
         skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-        X_full_scaled = transform_features(X_full)
-        cv_res = cross_validate(model, X_full_scaled, y, cv=skf, scoring=['accuracy', 'f1_macro'])
+        cv_res = cross_validate(model, X_all, y, cv=skf, scoring=['accuracy', 'f1_macro'])
         cv_acc_mean = float(np.mean(cv_res['test_accuracy']))
         cv_acc_std = float(np.std(cv_res['test_accuracy']))
         cv_f1_mean = float(np.mean(cv_res['test_f1_macro']))
@@ -198,8 +198,31 @@ def train_and_evaluate():
             "feature_importance": feat_imp_pairs
         }
 
-    rf_metrics = evaluate_model(rf_model, X_test, y_test, "Random Forest Classifier", rf_train_time)
-    xgb_metrics = evaluate_model(xgb_model, X_test, y_test, "XGBoost Classifier", xgb_train_time)
+    rf_metrics = evaluate_model(rf_model, X_test, y_test, "Random Forest Classifier", rf_train_time, transform_features(X_full))
+    xgb_metrics = evaluate_model(xgb_model, X_test, y_test, "XGBoost Classifier", xgb_train_time, transform_features(X_full))
+
+    # Ensemble Soft Voting, sama dengan notebook crop_recs_opsi_b: tanpa SMOTE, 66 fitur
+    X_ens = ensemble_features(df.drop(columns=['label', 'clean_soilcolor']))
+    X_ens['Soilcolor'] = X_ens['Soilcolor'].str.strip().str.lower()
+    X_ens = pd.get_dummies(X_ens, columns=['Soilcolor'], drop_first=True)
+    E_train, E_test, ye_train, ye_test = train_test_split(X_ens, y, test_size=0.20, random_state=42, stratify=y)
+    ens_scaler = StandardScaler().fit(E_train)
+    ens_model = VotingClassifier(
+        estimators=[
+            ('rf', RandomForestClassifier(n_estimators=300, random_state=42, n_jobs=-1)),
+            ('et', ExtraTreesClassifier(n_estimators=300, random_state=42, n_jobs=-1)),
+            ('xgb', XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=6, subsample=0.8,
+                                  colsample_bytree=0.8, eval_metric='mlogloss', random_state=42, n_jobs=-1))
+        ],
+        voting='soft'
+    )
+    t0 = time.time()
+    ens_model.fit(ens_scaler.transform(E_train), ye_train)
+    ens_train_time = round(time.time() - t0, 3)
+    ens_metrics = evaluate_model(ens_model, ens_scaler.transform(E_test), ye_test, "Ensemble Soft Voting",
+                                 ens_train_time, ens_scaler.transform(X_ens))
+    print(f"\n--- HASIL EVALUASI ENSEMBLE ---")
+    print(f"Accuracy: {ens_metrics['accuracy']:.4f} | Macro F1: {ens_metrics['macro_f1']:.4f} | 5-Fold CV F1: {ens_metrics['cv_f1_mean']:.4f}")
 
     print(f"\n--- HASIL EVALUASI RANDOM FOREST ---")
     print(f"Accuracy: {rf_metrics['accuracy']:.4f} | Macro F1: {rf_metrics['macro_f1']:.4f} | 5-Fold CV F1: {rf_metrics['cv_f1_mean']:.4f}")
@@ -208,14 +231,16 @@ def train_and_evaluate():
     print(f"Accuracy: {xgb_metrics['accuracy']:.4f} | Macro F1: {xgb_metrics['macro_f1']:.4f} | 5-Fold CV F1: {xgb_metrics['cv_f1_mean']:.4f}")
 
     # Tentukan model terbaik
-    best_model_name = "XGBoost" if xgb_metrics['macro_f1'] >= rf_metrics['macro_f1'] else "Random Forest"
-    print(f"\n>>> MODEL TERBAIK TERPILIH: {best_model_name} (Berdasarkan Macro F1-score) <<<")
+    # Keputusan tim: model utama dipilih dari accuracy dan Weighted F1
+    best_model_name = "Ensemble"
 
     # 7. Simpan Model dan Artefak
     print("\n[7/7] Menyimpan model & artefak serialisasi...")
     joblib.dump(rf_model, os.path.join(MODEL_DIR, 'rf_model.joblib'), compress=3)
     joblib.dump(xgb_model, os.path.join(MODEL_DIR, 'xgb_model.joblib'))
     joblib.dump(scaler, os.path.join(MODEL_DIR, 'scaler.joblib'))
+    joblib.dump({'model': ens_model, 'scaler': ens_scaler, 'columns': list(X_ens.columns)},
+                os.path.join(MODEL_DIR, 'ensemble_model.joblib'), compress=3)
     joblib.dump(le, os.path.join(MODEL_DIR, 'label_encoder.joblib'))
     joblib.dump(ohe, os.path.join(MODEL_DIR, 'soilcolor_encoder.joblib'))
 
@@ -226,7 +251,8 @@ def train_and_evaluate():
         "soil_categories": SOIL_COLOR_CATEGORIES,
         "best_model": best_model_name,
         "rf_metrics": rf_metrics,
-        "xgb_metrics": xgb_metrics
+        "xgb_metrics": xgb_metrics,
+        "ensemble_metrics": ens_metrics
     }
 
     with open(os.path.join(MODEL_DIR, 'metrics.json'), 'w', encoding='utf-8') as f:

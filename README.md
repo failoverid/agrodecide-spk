@@ -11,7 +11,7 @@ Aplikasi Sistem Pendukung Keputusan (Decision Support System / DSS) untuk rekome
    - Pipeline pemrosesan data: normalisasi ejaan warna tanah (case-folding dan grouping ke 6 kategori baku), One-Hot Encoding, StandardScaler untuk fitur numerik, dan SMOTE oversampling untuk penyeimbangan kelas minoritas pada data latih.
 
 2. **Model Base Management System (MBMS)**
-   - Algoritma ensemble decision-tree: Extreme Gradient Boosting (XGBoost) dan Random Forest Classifier.
+   - Algoritma ensemble decision-tree: Ensemble Soft Voting (Random Forest, ExtraTrees, XGBoost) sebagai model utama, dengan XGBoost dan Random Forest sebagai pembanding.
    - Penilaian probabilitas kecocokan multiclass (12 komoditas) menggunakan fungsi softmax / majority voting.
    - Validasi: Stratified 80:20 Train-Test Split, Stratified 5-Fold Cross Validation, Macro F1-Score, Balanced Accuracy, dan Confusion Matrix.
    - Analisis Feature Importance objektif (impurity reduction dan split gain).
@@ -20,7 +20,7 @@ Aplikasi Sistem Pendukung Keputusan (Decision Support System / DSS) untuk rekome
    - Antarmuka berbasis web menggunakan Python dan Streamlit.
    - Form input terstruktur per tab: Karakteristik dan Hara Tanah, Cuaca Musiman 4 Musim (Winter, Spring, Summer, Autumn), serta Parameter Atmosfer/Elevasi/Hidrologi.
    - Visualisasi interaktif Plotly (diagram batang probabilitas, heatmap confusion matrix, komparasi feature importance, grafik delta pergeseran what-if).
-   - Halaman Evaluasi Model: perbandingan metrik Random Forest dan XGBoost, rincian per komoditas, confusion matrix, dan feature importance.
+   - Halaman Evaluasi Model: perbandingan metrik Ensemble, XGBoost, dan Random Forest, rincian per komoditas, confusion matrix, dan feature importance.
    - Fitur analitik: What-If Analysis, Analisis Sensitivitas (deteksi switching points ranking stability), Batch Prediction (unggah CSV untuk multi-lahan), dan Katalog Agronomi 12 Komoditas.
 
 ---
@@ -52,12 +52,13 @@ d:\Work\2026\Q4\SPK\
 ├── README.md                  # Dokumentasi teknis sistem
 ├── src/
 │   ├── preprocessing.py       # Pembersihan, normalisasi Soilcolor, OHE, dan scaling
-│   ├── train.py               # Pelatihan model (RF dan XGBoost, SMOTE, 5-Fold CV)
+│   ├── train.py               # Pelatihan model (RF, XGBoost, Ensemble, 5-Fold CV)
 │   ├── predictor.py           # Engine inferensi, perankingan probabilitas, dan what-if
 │   ├── sensitivity.py         # Engine analisis sensitivitas dan stabilitas peringkat
 │   └── ui_components.py       # CSS dan visualisasi Plotly
 ├── models/                    # Artefak model terlatih dan file metrik
 │   ├── rf_model.joblib        # Model Random Forest serialisasi
+│   ├── ensemble_model.joblib  # Model utama (soft voting)
 │   ├── xgb_model.joblib       # Model XGBoost serialisasi
 │   ├── scaler.joblib          # StandardScaler fitted
 │   ├── label_encoder.joblib   # LabelEncoder 12 kelas komoditas
